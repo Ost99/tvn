@@ -1,4 +1,4 @@
 package main
 
 // Version is the current semantic version of tvn.
-var Version = "0.1.21"
+var Version = "0.1.22"

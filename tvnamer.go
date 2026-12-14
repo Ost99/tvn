@@ -30,8 +30,8 @@ func ProcessFiles(cfg *Config, files []string, tvdb *TVDBClient) error {
 
 	// Cache for series lookups
 	type seriesInfo struct {
-		series      *SeriesSearchResult
-		episodes    []Episode
+		series       *SeriesSearchResult
+		episodes     []Episode
 		alwaysRename bool
 	}
 	seriesCache := make(map[string]*seriesInfo)

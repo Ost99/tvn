@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.22] - 2026-12-14
+
+### Changed
+- Ran `gofmt` on `config.go`, `parser.go`, `parser_test.go`, `tvdb.go` and `tvnamer.go` (whitespace/alignment only, no functional change).
+
 ## [0.1.21] - 2026-12-14
 
 ### Changed

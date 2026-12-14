@@ -11,7 +11,7 @@ import (
 type EpisodeType int
 
 const (
-	EpisodeStandard  EpisodeType = iota
+	EpisodeStandard EpisodeType = iota
 	EpisodeDateBased
 	EpisodeAnime
 )

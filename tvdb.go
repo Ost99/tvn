@@ -49,8 +49,8 @@ type TVDBClient struct {
 	testMode bool
 
 	// Caches
-	mu             sync.Mutex
-	episodeCache   map[int][]Episode // series ID -> episodes
+	mu           sync.Mutex
+	episodeCache map[int][]Episode // series ID -> episodes
 }
 
 // NewTVDBClient creates a new TVDB API client.

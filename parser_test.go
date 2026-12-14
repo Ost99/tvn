@@ -12,12 +12,12 @@ func TestParserStandardSxxExx(t *testing.T) {
 	}
 
 	tests := []struct {
-		name           string
-		input          string
-		wantSeries     string
-		wantSeason     int
-		wantEpisodes   []int
-		wantHasSeason  bool
+		name          string
+		input         string
+		wantSeries    string
+		wantSeason    int
+		wantEpisodes  []int
+		wantHasSeason bool
 	}{
 		{
 			name:          "basic s01e01",
@@ -235,11 +235,11 @@ func TestParserBracketed(t *testing.T) {
 	}
 
 	tests := []struct {
-		name         string
-		input        string
-		wantSeries   string
-		wantSeason   int
-		wantEpisodes []int
+		name          string
+		input         string
+		wantSeries    string
+		wantSeason    int
+		wantEpisodes  []int
 		wantHasSeason bool
 	}{
 		{

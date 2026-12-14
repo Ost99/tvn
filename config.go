@@ -38,7 +38,7 @@ type Config struct {
 	// Filename Sanitization
 	WindowsSafeFilenames             bool   `json:"windows_safe_filenames"`
 	NormalizeUnicodeFilenames        bool   `json:"normalize_unicode_filenames"`
-	LowercaseFilename               bool   `json:"lowercase_filename"`
+	LowercaseFilename                bool   `json:"lowercase_filename"`
 	TitlecaseFilename                bool   `json:"titlecase_filename"`
 	CustomFilenameCharacterBlacklist string `json:"custom_filename_character_blacklist"`
 	ReplaceInvalidCharactersWith     string `json:"replace_invalid_characters_with"`
@@ -49,25 +49,25 @@ type Config struct {
 	MoveFilesFullpathReplacements []Replacement `json:"move_files_fullpath_replacements"`
 
 	// TheTVDB / Metadata
-	TVDBApiKey              *string           `json:"tvdb_api_key"`
-	Language                string            `json:"language"`
-	SearchAllLanguages      bool              `json:"search_all_languages"`
-	SeriesID                *int              `json:"series_id"`
-	ForceName               *string           `json:"force_name"`
+	TVDBApiKey               *string           `json:"tvdb_api_key"`
+	Language                 string            `json:"language"`
+	SearchAllLanguages       bool              `json:"search_all_languages"`
+	SeriesID                 *int              `json:"series_id"`
+	ForceName                *string           `json:"force_name"`
 	InputSeriesReplacements  map[string]string `json:"input_series_replacements"`
 	OutputSeriesReplacements map[string]string `json:"output_series_replacements"`
-	Order                   string            `json:"order"`
+	Order                    string            `json:"order"`
 
 	// Move Files
-	MoveFilesEnable               bool   `json:"move_files_enable"`
-	MoveFilesConfirmation         bool   `json:"move_files_confirmation"`
-	MoveFilesLowercaseDestination bool   `json:"move_files_lowercase_destination"`
+	MoveFilesEnable                bool   `json:"move_files_enable"`
+	MoveFilesConfirmation          bool   `json:"move_files_confirmation"`
+	MoveFilesLowercaseDestination  bool   `json:"move_files_lowercase_destination"`
 	MoveFilesDestinationIsFilepath bool   `json:"move_files_destination_is_filepath"`
-	MoveFilesDestination          string `json:"move_files_destination"`
-	MoveFilesDestinationDate      string `json:"move_files_destination_date"`
-	AlwaysMove                    bool   `json:"always_move"`
-	LeaveSymlink                  bool   `json:"leave_symlink"`
-	MoveFilesOnly                 bool   `json:"move_files_only"`
+	MoveFilesDestination           string `json:"move_files_destination"`
+	MoveFilesDestinationDate       string `json:"move_files_destination_date"`
+	AlwaysMove                     bool   `json:"always_move"`
+	LeaveSymlink                   bool   `json:"leave_symlink"`
+	MoveFilesOnly                  bool   `json:"move_files_only"`
 
 	// Input Parsing Patterns (if empty, defaults are used)
 	FilenamePatterns []string `json:"filename_patterns"`
@@ -123,10 +123,10 @@ func DefaultConfig() Config {
 		MultiepJoinNameWith: ", ",
 		MultiepFormat:       `({{.EpisodeMin}}-{{.EpisodeMax}}).{{.EpName}}`,
 
-		ValidExtensions:               []string{},
-		FilenameBlacklist:             []string{},
-		InputFilenameReplacements:     []Replacement{},
-		OutputFilenameReplacements:    []Replacement{
+		ValidExtensions:           []string{},
+		FilenameBlacklist:         []string{},
+		InputFilenameReplacements: []Replacement{},
+		OutputFilenameReplacements: []Replacement{
 			{IsRegex: true, Match: `[ ]`, Replacement: "."},
 			{IsRegex: true, Match: `[':?!@#$%^&*]`, Replacement: ""},
 			{IsRegex: true, Match: `[&]`, Replacement: "and"},
