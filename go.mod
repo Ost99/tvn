@@ -1,4 +1,4 @@
-module github.com/nealhardesty/tvn
+module github.com/Ost99/tvn
 
 go 1.25.0
 
