@@ -81,7 +81,7 @@ tvn --preview-config
 |------|-------------|
 | `-v`, `--verbose` | Show debugging info |
 | `-q`, `--not-verbose` | Disable verbose output |
-| `--dry-run` | Preview changes without renaming |
+| `--dry-run` | Preview changes (rename and, with `-m`, move destination) without touching files |
 
 #### Batch
 
@@ -225,7 +225,7 @@ Default `output_filename_replacements`:
 | `move_files_destination` | `"."` | Destination path template. Vars: `{{.SeriesName}}`, `{{.SeasonNumber}}`, `{{.Episode}}`, `{{.OriginalFilename}}` |
 | `move_files_destination_date` | `"."` | Destination for date-based episodes. Vars: `{{.SeriesName}}`, `{{.Year}}`, `{{.Month}}`, `{{.Day}}`, `{{.OriginalFilename}}` |
 | `move_files_confirmation` | `true` | Prompt before moving |
-| `move_files_only` | `false` | Move without renaming |
+| `move_files_only` | `false` | Move without renaming (the rename prompt is skipped; the move prompt confirms) |
 | `always_move` | `false` | Delete source after cross-device copy |
 | `leave_symlink` | `false` | Leave a symlink at the original path |
 

@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.1.21] - 2026-12-14
+
+### Changed
+- A successful move now prints `  -> moved to: <destination>`; previously moves completed silently.
+- README: clarified `--dry-run` and `move_files_only` descriptions.
+
+## [0.1.20] - 2026-12-14
+
+### Fixed
+- Files that are already correctly named are now still moved when `move_files_enable` is set; previously they were reported as "already correct" and skipped entirely. The rename step is skipped and the move (with its usual confirmation prompt) proceeds.
+
+## [0.1.19] - 2026-12-14
+
+### Fixed
+- `--dry-run` now shows where each file would end up: with `move_files_enable`, the rename line is followed by the planned move destination (previously dry-run stopped after the rename line, so the move preview was never shown). In move-only mode the line names the file: `file -> move to: dest`.
+
+## [0.1.18] - 2026-12-14
+
+### Fixed
+- `move_files_only` no longer shows a rename prompt (or a dry-run rename line) for a rename that is never performed; previously answering "n" to that bogus prompt also skipped the move. Files whose generated name already matches are no longer skipped as "already correct" in move-only mode, so they are still moved. In move-only mode the move prompt is now the only confirmation, and `--dry-run` shows the planned move destination.
+
 ## [0.1.17] - 2026-12-04
 
 ### Fixed

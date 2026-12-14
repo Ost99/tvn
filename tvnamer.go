@@ -192,43 +192,52 @@ func ProcessFiles(cfg *Config, files []string, tvdb *TVDBClient) error {
 		// Sanitize
 		newFilename = SanitizeFilename(newFilename, cfg)
 
-		// Check if rename is needed
-		if newFilename == filename {
+		// A correctly named file needs no rename, but must still be moved
+		// when moving is enabled.
+		alreadyCorrect := newFilename == filename
+		if alreadyCorrect && !cfg.MoveFilesOnly {
 			fmt.Printf("%s is already correct\n", filename)
-			continue
-		}
-
-		newPath := filepath.Join(dir, newFilename)
-
-		if cfg.DryRun {
-			fmt.Printf("%s -> %s\n", filename, newFilename)
-			continue
-		}
-
-		// Prompt for rename
-		if !info.alwaysRename {
-			action := PromptRename(filename, newFilename)
-			switch action {
-			case RenameNo:
+			if !cfg.MoveFilesEnable {
 				continue
-			case RenameAlways:
-				info.alwaysRename = true
-			case RenameQuit:
-				return nil
-			case RenameYes:
-				// proceed
 			}
-		} else {
-			fmt.Printf("%s -> %s\n", filename, newFilename)
 		}
 
-		// Perform rename
-		if !cfg.MoveFilesOnly {
-			if err := RenameFile(filePath, newPath, cfg.OverwriteDestinationOnRename); err != nil {
-				if skipErr := handleError(cfg, filename, fmt.Errorf("renaming: %w", err)); skipErr != nil {
-					return skipErr
+		// Rename step. Skipped in move-only mode (and when no rename is
+		// needed), so the user is never prompted for (or shown) a rename
+		// that will not happen; the move prompt below is then the only
+		// confirmation.
+		if !cfg.MoveFilesOnly && !alreadyCorrect {
+			newPath := filepath.Join(dir, newFilename)
+
+			if cfg.DryRun {
+				// Show the rename, then fall through so the move
+				// preview below shows where the file would end up.
+				fmt.Printf("%s -> %s\n", filename, newFilename)
+			} else if !info.alwaysRename {
+				// Prompt for rename
+				action := PromptRename(filename, newFilename)
+				switch action {
+				case RenameNo:
+					continue
+				case RenameAlways:
+					info.alwaysRename = true
+				case RenameQuit:
+					return nil
+				case RenameYes:
+					// proceed
 				}
-				continue
+			} else {
+				fmt.Printf("%s -> %s\n", filename, newFilename)
+			}
+
+			// Perform rename (not in dry-run mode)
+			if !cfg.DryRun {
+				if err := RenameFile(filePath, newPath, cfg.OverwriteDestinationOnRename); err != nil {
+					if skipErr := handleError(cfg, filename, fmt.Errorf("renaming: %w", err)); skipErr != nil {
+						return skipErr
+					}
+					continue
+				}
 			}
 			filePath = newPath // update for potential move
 		}
@@ -253,7 +262,12 @@ func ProcessFiles(cfg *Config, files []string, tvdb *TVDBClient) error {
 			}
 
 			if cfg.DryRun {
-				fmt.Printf("  -> move to: %s\n", moveDest)
+				if cfg.MoveFilesOnly {
+					// No rename line was printed, so name the file here.
+					fmt.Printf("%s -> move to: %s\n", filename, moveDest)
+				} else {
+					fmt.Printf("  -> move to: %s\n", moveDest)
+				}
 				continue
 			}
 
@@ -273,6 +287,8 @@ func ProcessFiles(cfg *Config, files []string, tvdb *TVDBClient) error {
 					if skipErr := handleError(cfg, filename, fmt.Errorf("moving: %w", err)); skipErr != nil {
 						return skipErr
 					}
+				} else {
+					fmt.Printf("  -> moved to: %s\n", moveDest)
 				}
 			}
 		}
