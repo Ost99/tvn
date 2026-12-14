@@ -181,8 +181,10 @@ func (c *TVDBClient) GetEpisodes(seriesID int, order string) ([]Episode, error) 
 					Aired        string `json:"aired"`
 				} `json:"episodes"`
 			} `json:"data"`
+			// TVDB v4 returns links.next as the full URL of the next page
+			// (or null on the last page), not a page number.
 			Links struct {
-				Next *int `json:"next"`
+				Next *string `json:"next"`
 			} `json:"links"`
 		}
 		if err := json.Unmarshal(data, &resp); err != nil {
@@ -199,10 +201,10 @@ func (c *TVDBClient) GetEpisodes(seriesID int, order string) ([]Episode, error) 
 			})
 		}
 
-		if resp.Links.Next == nil {
+		if resp.Links.Next == nil || *resp.Links.Next == "" || len(resp.Data.Episodes) == 0 {
 			break
 		}
-		page = *resp.Links.Next
+		page++
 	}
 
 	c.mu.Lock()

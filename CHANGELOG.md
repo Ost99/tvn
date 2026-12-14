@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.17] - 2026-12-04
+
+### Fixed
+- Episode fetching failed for long-running series (e.g. The Simpsons, >500 episodes) with `json: cannot unmarshal string into Go struct field .links.next of type int`. TVDB v4 returns `links.next` as a URL string, not a page number; it is now decoded as a string and pagination advances by page index. Added a pagination unit test.
+
 ## [0.1.15] - 2026-03-07
 
 ### Fixed
